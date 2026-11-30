@@ -4,7 +4,7 @@
 
 - 源码：`app/src/views/Login.vue`（组件名 `UserLoginNoAlive`）
 - 路由：`/login`（`app/src/router/menu/index.js`，路由守卫在无 token 时重定向到此页）
-- 接口模块：`app/src/api/auth.js`（对接 docs/api-docs.json 中 `POST /login`、`GET /getInfo`、`GET /captchaImage`，经 `@http` 的 `api` 函数树调用）
+- 接口模块：`app/src/api/auth.js`（对接 Apifox 在线接口文档中 `POST /login`、`GET /getInfo`、`GET /captchaImage`，经 `@http` 的 `api` 函数树调用）
 
 ## 页面结构
 

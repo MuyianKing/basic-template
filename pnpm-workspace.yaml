@@ -9,5 +9,10 @@ packages:
 
 allowBuilds:
   core-js: true
+  cpu-features: true
+  ibm_db: true
+  kerberos: true
+  oracledb: true
+  ssh2: true
   unrs-resolver: true
   vue-demi: true

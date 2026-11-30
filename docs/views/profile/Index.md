@@ -26,7 +26,7 @@
 - 页面数据来自 `api.user.profile()`（GET /system/user/profile），响应为 `{ code, msg, data: 用户对象, roleGroup, postGroup }`，`data` 为用户、`roleGroup`/`postGroup` 为角色与岗位分组名
 - 基本资料与修改密码各自独立 `el-form` + `ref` 校验（`formRef.validate().catch(() => false)`），通过后才提交；http 失败返回 null 时直接 return（错误提示由 http 层统一弹出）
 - 昵称与头像保存/上传成功后同步写回 `useUserStore().nickname / avatar`，布局头部头像与昵称即时更新
-- 头像展示：相对路径（如 `/profile/avatar/...`）自动补 `BASE_URL`（@app），完整 http 链接原样使用
+- 头像展示：相对路径（如 `/profile/avatar/...`）自动补 `BASE_URL`（@app），完整 http 链接原样使用；布局头部（`app/src/layout/User.vue`）采用同样规则，无头像时用本地 `@img/user/avatar.png` 兜底
 
 ## 接口声明（app/src/api/user.js）
 

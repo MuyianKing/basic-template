@@ -70,7 +70,7 @@ function openForm(row) {
 
 - 弹窗内表格需要全选框，而 mu-smart-table 的 #header 插槽会覆盖 el-table selection 列自带的全选框，因此弹窗内直接用 el-table 原生列 + mu-page 分页组合，不用 mu-smart-table
 - 弹窗内的 useList 关闭 `autoSearch`（挂载时 roleId 尚未赋值），由 `open(row)` 写入 `query.roleId` 后经 autoUpdate 的深度 watch 自动请求
-- `cancelAll` / `selectAll` 按 docs/api-docs.json 为 PUT + query 参数（roleId、userIds），调用时经第二参 options 传 `{ params: { roleId, userIds: userIds.join(',') } }`；userIds 必须拼成逗号分隔字符串（Spring 数组绑定，axios 默认数组序列化带 `[]` 会绑定失败）
+- `cancelAll` / `selectAll` 按 Apifox 在线接口文档为 PUT + query 参数（roleId、userIds），调用时经第二参 options 传 `{ params: { roleId, userIds: userIds.join(',') } }`；userIds 必须拼成逗号分隔字符串（Spring 数组绑定，axios 默认数组序列化带 `[]` 会绑定失败）
 - text 模式的 `mu-del-button` 不带 popover 二次确认（仅 icon 模式自带），取消授权前需自行 `confirm()`（@muyianking/ui，用户取消时 Promise reject，用 `.catch(() => false)` 收敛）
 
 ## 数据逻辑
@@ -113,4 +113,4 @@ urls: [
 - **新增/修改角色必须携带 menuIds 数组**：后端按 menuIds 重建角色-菜单关联，缺省（null）直接 500（`Cannot read the array length ... is null`），事务回滚因此菜单不会丢；新增传 `[]` 即可。
 - 修改/删除使用 PUT / DELETE 方法，`Http` class 未封装 put/delete，`createRequest` 对这类方法统一走 `http.request`。
 - 排序字段用 `??` 取默认值：`roleSort` 为 0 是合法值，不能被 `||` 吞掉。
-- 本模块角色基本信息维护（新增/修改/删除）与分配用户（取消/批量取消/批量添加授权）均已对接；未涉及菜单权限分配（roleMenuTreeselect / dataScope 等接口，见 docs/api-docs.json），后续扩展时在 api/role.js 补声明即可。
+- 本模块角色基本信息维护（新增/修改/删除）与分配用户（取消/批量取消/批量添加授权）均已对接；未涉及菜单权限分配（roleMenuTreeselect / dataScope 等接口，见 Apifox 在线接口文档），后续扩展时在 api/role.js 补声明即可。

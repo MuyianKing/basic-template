@@ -11,6 +11,7 @@ export default defineStore('user', {
   actions: {
     initUser(data) {
       if (data) {
+        console.log(data)
         this.$patch(data)
       }
     },

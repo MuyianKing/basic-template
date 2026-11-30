@@ -41,7 +41,7 @@ urls: [
 ]
 ```
 
-接口文档 `docs/api-docs.json` 中该模块还有 `POST /monitor/operlog/export`（导出）、`DELETE /monitor/operlog/{operIds}`（批量删除）、`DELETE /monitor/operlog/clean`（清空），页面暂未使用，需要时在 `urls` 中补声明即可。
+Apifox 在线接口文档中该模块还有 `POST /monitor/operlog/export`（导出）、`DELETE /monitor/operlog/{operIds}`（批量删除）、`DELETE /monitor/operlog/clean`（清空），页面暂未使用，需要时在 `urls` 中补声明即可。
 
 ## 注意事项
 

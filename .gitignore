@@ -42,3 +42,6 @@ vite.config.js.timestamp*
 
 # 本地临时文件（验证码/token 调试残留，禁止提交）
 .tmp-*
+
+# Apifox CLI 本地项目绑定（含项目 ID，不入库）
+.apifox/

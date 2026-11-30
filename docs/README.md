@@ -2,7 +2,7 @@
 
 ## 通用（docs/）
 
-- [API 声明与调用方案](./api.md) — app/src/api 声明式接口方案（[method, path] 声明 → 描述符树 → @http 函数树），含命名推导、新增模块与 api.d.ts 类型生成说明
+- [API 声明与调用方案](./api.md) — app/src/api 声明式接口方案（[method, path] 声明 → 描述符树 → @http 函数树），含命名推导、新增模块、api.d.ts 类型生成，以及 Apifox 在线文档与 CLI 接口测试
 - [动态路由方案](./router.md) — getRouters 后端菜单树与本地配置清单按完整路径合并的动态路由（职责划分、守卫时序、登出重置、新增页面流程）
 
 ## 组件（docs/components/）

@@ -39,7 +39,7 @@ export default {
 - `urls` 支持两种形式：
   - `['method', 'path']`：调用名由路径推导。
   - `{ key: ['method', 'path'] }`：显式指定调用名（路径推导名不合语义时用）。
-- 根前缀统一在 `src/api/index.js` 的 `apis.config.prefix` 中配置，当前为空（后端接口无统一前缀，与 docs/api-docs.json 保持一致）。
+- 根前缀统一在 `src/api/index.js` 的 `apis.config.prefix` 中配置，当前为空（后端接口无统一前缀，与 Apifox 在线接口文档保持一致）。
 
 ## 属性名推导规则
 
@@ -195,3 +195,21 @@ pluginApiTypes({
 
 - `api/index.js` 必须保持**纯数据**（不 import `@http`）：类型生成器在 node 子进程中 import 它，浏览器运行时依赖会导致生成器崩溃。
 - 绑定逻辑统一放在 `@http`（`bindApi` / `createRequest`），api 层与 http 层单向依赖（`@http` → `@api`），无循环。
+
+## 接口文档与接口测试（Apifox）
+
+接口文档在 **Apifox 在线管理**，仓库内不再维护静态 OpenAPI 规范文件。对接后端、核对路径与参数时以 Apifox 在线接口文档为准，后端接口变更时同步更新 Apifox 项目；`app/src/api/*.js` 仍是前端接口声明的唯一登记处。
+
+项目通过 `apifox-cli` 以命令行方式运行 Apifox 的**测试场景**（不做规范的导出/导入，也不拉取文档文件）。流程：
+
+1. 在 Apifox 中将测试场景导出为 `Apifox CLI` 格式的 `.apifox-cli.json` 文件（Apifox 版本 ≥ 1.0.25）。
+2. 配置环境变量（凭证不写入仓库）：
+   - `APIFOX_CLI_ACCESS_TOKEN`（必填）：访问令牌，CLI 优先读取该环境变量（也支持 `--access-token` 或 `apifox auth login` 保存的令牌）。
+   - `APIFOX_TEST_FILE`（必填）：测试场景文件路径。
+   - `APIFOX_ENVIRONMENT`（可选）：运行环境，对应 `-e`。
+   - `APIFOX_REPORTERS`（可选）：报告类型，默认 `cli,html`（支持 cli / html / json / junit）。
+   - `APIFOX_OUT_DIR`（可选）：报告输出目录，默认 `apifox-reports`。
+   - `APIFOX_OUT_FILE`（可选）：报告文件名（不含后缀）。
+3. 执行 `pnpm api:test`，报告生成在输出目录（默认 `apifox-reports/`）。
+
+封装脚本为 `scripts/apifox-test.mjs`，仅读取上述环境变量并拼接 `apifox run` 参数；缺少必填变量时打印提示并以非 0 退出。token 不出现在脚本默认值或文档中，请勿提交任何真实凭证。

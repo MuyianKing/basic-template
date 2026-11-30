@@ -43,4 +43,4 @@ import RoleSelect from '@comp/role/Index.vue'
 ## 数据逻辑
 
 - 角色列表为 TableDataInfo{rows,total}，经 `withPage`（`@http`）规整后取 `data` 返回给 MuSelectRemote
-- 接口声明见 `app/src/api/role.js`，路径与参数以 `docs/api-docs.json` 为准
+- 接口声明见 `app/src/api/role.js`，路径与参数以 Apifox 在线接口文档为准

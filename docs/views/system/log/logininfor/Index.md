@@ -29,7 +29,7 @@ urls: [
 ]
 ```
 
-接口文档 `docs/api-docs.json` 中该模块还有 `POST /monitor/logininfor/export`（导出）、`DELETE /monitor/logininfor/{infoIds}`（批量删除）、`DELETE /monitor/logininfor/clean`（清空）与 `GET /monitor/logininfor/unlock/{userName}`（解锁），页面暂未使用，需要时在 `urls` 中补声明即可。
+Apifox 在线接口文档中该模块还有 `POST /monitor/logininfor/export`（导出）、`DELETE /monitor/logininfor/{infoIds}`（批量删除）、`DELETE /monitor/logininfor/clean`（清空）与 `GET /monitor/logininfor/unlock/{userName}`（解锁），页面暂未使用，需要时在 `urls` 中补声明即可。
 
 ## 注意事项
 

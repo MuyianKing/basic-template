@@ -17,7 +17,7 @@ import user from './user.js'
 // 模块注册表：新增模块文件后在此登记
 const apis = {
   config: {
-    // 所有接口的根前缀（后端接口无统一前缀，与 docs/api-docs.json 保持一致，保持为空）
+    // 所有接口的根前缀（后端接口无统一前缀，与 Apifox 在线接口文档保持一致，保持为空）
     prefix: '',
   },
   // 请求路径

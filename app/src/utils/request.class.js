@@ -64,7 +64,7 @@ export class Http {
 
       const user = useUserStore()
       if (isTruth(user.token)) {
-        // 若依后端要求 Authorization: Bearer <token>（见 docs/api-docs.json securitySchemes）
+        // 若依后端要求 Authorization: Bearer <token>（见 Apifox 在线接口文档 securitySchemes）
         config.headers.Authorization = `Bearer ${user.token}`
       }
       return config

@@ -62,7 +62,7 @@
 - docs/ 是页面与组件的文档目录，按目录划分：docs/components/ 存放组件文档（对应 app/src/components/ 下的组件），docs/views/ 存放页面文档（对应 app/src/views/ 下的页面），文档子目录结构与源码目录保持一致。
 - docs/README.md 是文档索引；新增、删除或移动页面与组件时，同步登记或调整索引条目。
 - 所有业务改动和新需求改完后，必须同步更新受影响页面与组件的文档；新增页面或组件时同步创建文档并登记索引，文档未同步视为改动未完成。
-- 后端接口文档为 docs/api-docs.json（OpenAPI 3.1 格式，若依管理系统接口，paths 下按路径列出全部接口及请求/响应 schema）；对接后端或新增接口时以该文件为准，后端接口变更时同步更新。
+- 后端接口文档由 Apifox 在线管理（若依管理系统接口，含全部接口及请求/响应 schema），仓库内不再维护静态规范文件；对接后端或新增接口时以 Apifox 在线接口文档为准，后端接口变更时在 Apifox 中同步更新。
 - API 声明与调用方案文档为 docs/api.md；新增或调整 app/src/api/ 接口声明时遵循该方案，方案本身变更时同步更新。
 
 ## 4. 编码规范
@@ -84,7 +84,7 @@
 
 ## 6. 请求 / 状态 / 配置
 
-- 请求统一走 @http 别名（app/src/utils/request.js，基于 axios 的 Http class 实例 http）；分页结果用 withPage 规整为 { count, data }；接口路径、参数与响应结构以 docs/api-docs.json 接口文档为准。
+- 请求统一走 @http 别名（app/src/utils/request.js，基于 axios 的 Http class 实例 http）；分页结果用 withPage 规整为 { count, data }；接口路径、参数与响应结构以 Apifox 在线接口文档为准。
 - 接口采用声明式方案（详见 docs/api.md）：app/src/api/*.js 只声明 [method, path]（唯一接口登记处），api/index.js 聚合为描述符树并经 @http 的 bindApi 绑定为函数树，业务代码 `import { api } from '@http'` 直接调用（GET 首参为 query，POST 首参为 body）；新增接口不写 server 转发函数，仅含可复用业务逻辑（如 FormData 组装）时才在 app/src/server/ 写封装。
 - 区分两个 api：`import api from '@api'` 是描述符树（叶子 { method, url }），仅用于取原生 URL（如文件上传自定义 axios 配置）；`import { api } from '@http'` 是可调用函数树，日常业务调用用它。
 - app/src/api/index.js 必须保持纯数据（不 import @http）：api-types 生成器在 node 子进程中 import 它，浏览器运行时依赖会导致生成器崩溃；根目录 api.d.ts 为生成文件，禁止手改。
