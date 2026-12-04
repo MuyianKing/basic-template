@@ -44,9 +44,9 @@
 ## 1. 项目边界
 
 - 单应用仓库：app/ 是唯一的 Vue 3 后台管理应用（Rsbuild 构建），组件库通过 npm 依赖引入，仓库内不再维护 packages/ 组件源码。
-- 技术栈：JavaScript（无 TypeScript）、Vue 3.5 SFC + JSX、vue-router 5、pinia 3、element-plus 2.14、@muyianking/ui（Mu 组件库）、Tailwind CSS 3、Node 22.22.0 / pnpm 10.32.1（volta 锁定）。
+- 技术栈：JavaScript（无 TypeScript）、Vue 3.5 SFC + JSX、vue-router 5、pinia 4、element-plus 2.14、@muyianking/ui（Mu 组件库）、Tailwind CSS 3、Node 22.22.0 / pnpm 10.32.1（volta 锁定）。
 - 运行时依赖统一声明在根 package.json；app/package.json 仅保留 tailwindcss。
-- @muyianking/hooks 0.0.6 导出：useAutoHeightAnimation（注意函数名与文件名 useAutoHeightAnimal 不同）、useList（列表页 headless 逻辑：query/page_query/getData/search/updateOne/table_data/loading；query 自 0.0.6 起为 ref，脚本内读写需 .value，模板中自动解包）、useListRequest（分页查询：getList）、usePageRequest（挂载即查的页面查询）、useRequest（不返回数据的普通请求）；引入路径为 '@muyianking/hooks' 主入口。
+- @muyianking/hooks 0.0.7 导出：useAutoHeightAnimation（注意函数名与文件名 useAutoHeightAnimal 不同）、useList（列表页 headless 逻辑：query/page_query/getData/search/updateOne/table_data/loading；query 自 0.0.6 起为 ref，脚本内读写需 .value，模板中自动解包）、useListRequest（分页查询：getList）、usePageRequest（挂载即查的页面查询；0.0.7 起第二个参数可传 query 初始值）、useRequest（不返回数据的普通请求）；引入路径为 '@muyianking/hooks' 主入口。
 - 禁止引入：TypeScript、Prettier、Vuex、axios 之外的请求库、element-plus 与 @muyianking/ui 之外的组件库、Tailwind 之外的原子化 CSS 方案、测试框架。
 - 项目无 CI 配置；husky 仅在 commit-msg 阶段执行 commitlint。
 

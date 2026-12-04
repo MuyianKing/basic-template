@@ -6,6 +6,11 @@ export default antfu({
   formatters: true,
   ignores: ['**/public/**', '**/*.md'],
 }, {
+  // 保持项目现有的紧凑对象/三元表达式换行风格，避免升级后全库重排
+  rules: {
+    'antfu/reasonable-newline': 0,
+  },
+}, {
   rules: {
     ...eslint,
     'pnpm/yaml-enforce-settings': 0,
